@@ -88,18 +88,46 @@ def acquire_wikipedia(lang: str = "nb",
 
 # Project Gutenberg Norwegian: direct download of plain-text editions of
 # canonical Norwegian works. Public domain.
-GUTENBERG_TEXTS = [
+#
+# !!! KNOWN BUG (2026-05-26) !!!
+# The five Project Gutenberg IDs below DO NOT point to the Norwegian-language
+# editions of these works. They resolve to:
+#   33012 -> Carnival by Compton Mackenzie (English)
+#   36205 -> The Murderess by Papadiamantis (Greek)
+#   28208 -> The Gospel Day by Charles Ebert Orr (English)
+#   31881 -> Cours de philosophie positive by Comte (French)
+#   28036 -> Public School Education by Müller (English)
+# Any baseline_native.json computed with these will be ~42 % non-Norwegian and
+# the absolute NORI numbers for NB are not trustworthy (relative ranking is,
+# because every model gets the same biased baseline). Until correct Norwegian
+# editions are sourced and verified by content (not just ID), this branch is
+# DISABLED. To re-enable: replace the list below with verified IDs and remove
+# the `return` short-circuit in acquire_gutenberg().
+GUTENBERG_TEXTS: list[tuple[str, str, str, str]] = [
     # (gutenberg_id, author, title, encoding)
-    ("33012", "Bjornstjerne Bjornson",  "Synnove Solbakken", "iso-8859-1"),
-    ("36205", "Knut Hamsun",            "Sult", "iso-8859-1"),
-    ("28208", "Henrik Ibsen",           "Vildanden", "iso-8859-1"),
-    ("31881", "Jonas Lie",              "Familjen paa Gilje", "iso-8859-1"),
-    ("28036", "Alexander Kielland",     "Garman & Worse", "iso-8859-1"),
 ]
 
 
 def acquire_gutenberg() -> dict:
-    """Download a handful of canonical native-Norwegian literary texts."""
+    """Download a handful of canonical native-Norwegian literary texts.
+
+    DISABLED 2026-05-26: see GUTENBERG_TEXTS comment for the reason. Returns
+    an empty manifest so the rest of the pipeline runs against Wikipedia-only.
+    """
+    if not GUTENBERG_TEXTS:
+        print("  gutenberg: skipped (no verified Norwegian PG IDs; "
+              "see acquire_gutenberg docstring)")
+        return {
+            "license": "Public domain",
+            "source": "Project Gutenberg",
+            "files": [],
+            "output": None,
+            "sha256": None,
+            "n_works": 0,
+            "disabled_reason": "PG IDs in 33012/36205/28208/31881/28036 do not "
+                               "point to Norwegian-language editions; need "
+                               "verified replacements before re-enabling.",
+        }
     out_path = REF_DIR / "gutenberg_no.jsonl"
     files: list[dict] = []
     n_total = 0

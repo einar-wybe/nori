@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/)
-[![Version](https://img.shields.io/badge/version-2.0.0-green.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.1.0-green.svg)](CHANGELOG.md)
 [![Validate submission](https://github.com/tenki-labs/nori/actions/workflows/validate-submission.yml/badge.svg)](https://github.com/tenki-labs/nori/actions/workflows/validate-submission.yml)
 
 **NOR**wegian **I**diomatic. A reproducible benchmark that measures how natively Norwegian an LLM's Norwegian output actually is.
@@ -22,9 +22,9 @@ The headline number on each is the **NORI score** (`[0, 100]`, higher is more na
 
 | Rank | Model | NORI | nori_min | nori_g | Eksplisittering | Normalisering | Forenkling | Utjevning | Interferens |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | gemma-4-e4b-it | **46.3** | 25.0 | 42.3 | 0.333 | 0.250 | 0.457 | 0.420 | 0.854 |
-| 2 | qwen25-1_5b-instruct | **37.1** | 5.0 | 26.7 | 0.661 | 0.263 | 0.050 | 0.250 | 0.630 |
-| 3 | qwen25-3b-instruct | **29.3** | 0.7 | 12.8 | 0.777 | 0.214 | 0.007 | 0.074 | 0.390 |
+| 1 | gemma-4-e4b-it | **50.0** | 24.9 | 45.0 | 0.446 | 0.292 | 0.249 | 0.700 | 0.811 |
+| 2 | qwen25-1_5b-instruct | **36.1** | 0.4 | 16.3 | 0.511 | 0.225 | 0.004 | 0.449 | 0.618 |
+| 3 | qwen25-3b-instruct | **28.2** | 0.1 | 9.8 | 0.613 | 0.251 | 0.001 | 0.144 | 0.402 |
 
 ### NORI-NN (Nynorsk)
 
@@ -34,15 +34,15 @@ The headline number on each is the **NORI score** (`[0, 100]`, higher is more na
 | 2 | qwen25-1_5b-instruct | **34.2** | 0.9 | 18.8 | 0.486 | 0.371 | 0.009 | 0.258 | 0.586 |
 | 3 | qwen25-3b-instruct | **22.2** | 0.1 | 4.3 | 0.375 | 0.004 | 0.001 | 0.104 | 0.625 |
 
-*(NORI v2.0.0 baseline. Greedy decoding, single seed, 25-prompt standard set per language. Per-axis scores are in `[0, 1]`, where 1.0 matches the native distribution within tolerance. **Not comparable to v1.x scores**: the forenkling axis switched from MTTR-1000 to MTTR-100, the V2 measurement filters out non-declaratives, and the compound detector uses a dictionary lookup instead of a 30-prefix list. See [CHANGELOG.md](CHANGELOG.md) for migration notes.)*
+*(NORI v2.1.0 baseline. Greedy decoding, single seed, 25-prompt standard set per language. Per-axis scores are in `[0, 1]`, where 1.0 matches the native distribution within tolerance. **Not comparable to v1.x or v2.0.x scores**: the v2.0 forenkling axis switched from MTTR-1000 to MTTR-100; v2.0 V2 measurement filters out non-declaratives; v2.0 compound detector uses a dictionary lookup; and **v2.1 withdraws the Gutenberg subset from the NB baseline** because its hard-coded PG IDs resolved to non-Norwegian texts (see CHANGELOG.md). NB absolute scores moved by 2 to 11 points between v2.0 and v2.1; NN scores are unchanged.)*
 
-**Notable observations from the v2.0.0 leaderboard.**
+**Notable observations from the v2.1.0 leaderboard.**
 
-- **Gemma 4 E4B leads both languages** (NORI 46.3, NORI-NN 48.0 vs Qwen at 22 to 37). The gap is concentrated on the **forenkling** axis: Gemma's MTTR-100 of 0.70 (NB) is close to the native baseline of 0.72; Qwen 1.5B and 3B drop to 0.26 and 0.40. Qwen models cycle through a narrow vocabulary in a way Gemma does not.
-- **Gemma is uniquely consistent across the two written standards.** It actually scores slightly *higher* on Nynorsk than Bokmaal under v2 scoring (48.0 vs 46.3), driven by an impressive normalisering of 0.85 on NN (highest single-axis score in the leaderboard). Qwen 3B drops 7 points NB to NN (29.3 to 22.2); Qwen 1.5B drops 3 points (37.1 to 34.2).
-- Gemma's **modal-particle density exceeds native** on both languages (NB: 8.11 vs 1.81 per 1000 words; NN: 8.39 vs 2.79). It overcorrects toward "feels Norwegian" by sprinkling "jo, da, vel" much more aggressively than native writers do.
-- Gemma's **connective density is also above native** on both languages (NB: 6.84 vs 3.62; NN: 5.93 vs 3.27), pushing eksplisittering into mid-0.4 range. The model spells out logic more than native writers, a classic translatese marker.
-- **Qwen 3B's compound integrity drops to 0.85 (NB)** under the new dictionary-backed detector (v1.x reported 1.0). The vocabulary lookup picks up real särskriving errors in the Qwen 3B output that the v1.x prefix list missed.
+- **Gemma 4 E4B leads both languages** (NORI 50.0, NORI-NN 48.0 vs Qwen at 22 to 36). On NB the gap is now distributed across multiple axes rather than concentrated on forenkling. Under the corrected (Wikipedia-only) NB baseline, native MTTR-100 is 0.74 rather than 0.72, and the spread between Gemma and the Qwen panel widens on utjevning and interferens. The forenkling axis still separates the panel but with smaller magnitudes than v2.0 reported.
+- **Gemma is uniquely consistent across the two written standards.** Under v2.1 scoring NB and NN converge to roughly the same level (50.0 vs 48.0). Qwen 3B drops 6 points NB to NN (28.2 to 22.2); Qwen 1.5B drops 2 points (36.1 to 34.2). The NB-to-NN regression pattern that defines most multilingual instruct LLMs persists.
+- Gemma's **modal-particle density still exceeds native** on both languages (NB: 8.11 vs 2.17 per 1000 words; NN: 8.39 vs 2.79). The overshoot is real, but the v2.0 magnitude (4.5x) was inflated by the contaminated baseline; the true overshoot is closer to 3.7x on NB.
+- Gemma's **connective density is also above native** on both languages (NB: 6.84 vs 4.34; NN: 5.93 vs 3.27). NB overshoot under v2.1 is 1.6x, not the 1.9x reported under v2.0.
+- **Qwen 3B's compound integrity drops to 0.85 (NB)** under the v2.0 dictionary-backed detector (v1.x reported 1.0). The vocabulary lookup picks up real särskriving errors in the Qwen 3B output that the v1.x prefix list missed.
 - Both Qwen models continue to collapse on the Bokmaal-to-Nynorsk transition. Qwen 3B's NN modal-particle rate falls to 0.15 per 1000 words against a native NN baseline of 2.79 per 1000 words: when prompted in Nynorsk, the model continues to write in Bokmaal-shaped prose with NN orthography sprinkled on top.
 
 To submit a new model to either leaderboard, see [CONTRIBUTING.md](CONTRIBUTING.md). Submissions go under `data/outputs/<model_id>/` for Bokmaal and `data/outputs_nn/<model_id>/` for Nynorsk. Either or both languages may be submitted in the same PR.
@@ -69,7 +69,7 @@ Each axis is normalized to `[0, 1]` where `1.0` means the model output matches t
 git clone https://github.com/tenki-labs/nori.git
 cd nori
 
-# 1. Pull native Norwegian reference corpus (Wikipedia + Project Gutenberg)
+# 1. Pull native Norwegian reference corpus (Wikipedia; Project Gutenberg disabled in v2.1)
 make data
 
 # 2. Compute baseline distribution from reference corpus
@@ -124,9 +124,10 @@ Re-run `make generate && make score`. Existing model outputs are cached on disk,
 | Source | n docs | n words | License | Note |
 |---|---:|---:|---|---|
 | Norwegian Bokmaal Wikipedia (20231101.no parquet) | 1,500 | 670k | CC-BY-SA-4.0 | Length-filtered to 1500 to 6000 chars |
-| Project Gutenberg classics (Bjornson, Hamsun, Ibsen, Lie, Kielland) | 5 works, 301 chunks | 487k | Public domain | Older register, but unambiguously native |
 
-Total: 1,801 chunks, roughly 1.16M words.
+Total: 1,500 chunks, roughly 670k words.
+
+The v0.1 through v2.0 releases supplemented Wikipedia with five Project Gutenberg works claimed to be Bjornson, Hamsun, Ibsen, Lie, and Kielland. The hard-coded PG IDs in fact resolved to unrelated English, French, and Greek texts, contaminating ~42 percent of the NB baseline. **v2.1.0 withdraws the Gutenberg branch** until verified Norwegian-language editions are sourced. The NN baseline (Nynorsk Wikipedia, 542k words) was never affected. See [CHANGELOG.md](CHANGELOG.md) for the full migration story.
 
 ## Standard prompt set
 
@@ -155,7 +156,7 @@ The standout signal is still the simplification axis (0.05 and 0.007). Both mode
 
 The V2 violation heuristic is still noisy on absolute terms. v2.0 filters out interrogatives, imperatives, and sentence fragments (issue [#1](https://github.com/tenki-labs/nori/issues/1)), which drops the native baseline from 34 percent in v1.0 to 30 percent (Bokmaal) and 17 percent (Nynorsk). The remaining noise is parser-side: the spaCy dependency parser sometimes attaches topicalized phrases as multiple constituents, inflating the "things before the verb" count. Relative model-to-baseline comparison is meaningful, but the absolute V2 rate should not be read as "this percent of clauses violate V2." A more precise implementation would inspect spaCy constituent boundaries directly rather than counting child tokens.
 
-The reference corpus has translation drift. Norwegian Wikipedia includes some articles that are translated from English versions. Project Gutenberg supplements with unambiguously native literature, but skews older. A future iteration should add modern newspaper editorials (for example via the National Library of Norway's bokhylla.no archive under research license) to the reference. The v2.0 `--baseline-mapping` flag (issue [#5](https://github.com/tenki-labs/nori/issues/5)) lets you score against Wikipedia and Gutenberg separately rather than the combined distribution.
+The reference corpus has translation drift. Norwegian Wikipedia includes some articles that are translated from English versions, and from v2.1.0 onward Wikipedia is the only NB reference source (the Project Gutenberg supplement was withdrawn because the hard-coded PG IDs in v0.1 through v2.0 resolved to non-Norwegian works; see [CHANGELOG.md](CHANGELOG.md)). A future iteration should add modern newspaper editorials (for example via the National Library of Norway's bokhylla.no archive under research license) and verified Norwegian-language Gutenberg editions back to the reference. The v2.0 `--baseline-mapping` flag (issue [#5](https://github.com/tenki-labs/nori/issues/5)) lets you score against per-source baselines once additional sources are available.
 
 There is no native-speaker calibration of tolerances yet. The composite score's tolerances are chosen empirically from the reference corpus's distribution. They have not been calibrated against human "this feels native vs translated" judgments. The v2.0 `--human` scoring path (issue [#3](https://github.com/tenki-labs/nori/issues/3)) is ready to anchor the leaderboard against native human writers; the shipped release does not yet include human-written outputs. Until human writers are added, NORI scores are *relative* numbers against the specific native reference we built; they are useful for comparing models against each other, less useful as standalone quality claims.
 

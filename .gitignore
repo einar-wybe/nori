@@ -44,3 +44,13 @@ scripts/py.test.exe
 
 # Optional paper/whitepaper directory (not part of the benchmark itself)
 paper/
+
+# Local-only working directories (large model artifacts, llama.cpp binaries,
+# private pre-release reports, ad-hoc inspection scripts)
+.models/
+.tools/
+submissions/_inspect_gutenberg.py
+submissions/borealis-27b-prerelease-report.md
+submissions/borealis-nori-leaderboard.png
+submissions/make_leaderboard_image.py
+data/reference/*.bak

@@ -4,6 +4,77 @@ All notable changes to this benchmark are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] - 2026-05-26
+
+Critical data-integrity fix. The five Project Gutenberg book IDs hard-coded in
+`scripts/00_acquire_reference.py` did not point to Norwegian-language editions
+of the named works; they resolved to entirely unrelated English, French, and
+Greek texts. Every NORI v2.0.0 NB baseline computed by following the documented
+pipeline was therefore ~42 percent non-Norwegian. The relative ordering of
+models in the v2.0.0 leaderboard is preserved (every model was scored against
+the same biased distribution), but absolute NB scores and the per-axis
+interpretive numbers in the v2.0 README are not trustworthy. NN was not
+affected: the Gutenberg branch never ran for the NN baseline.
+
+Discovered by Javier de la Rosa (National Library of Norway), 2026-05-26,
+while attempting to reproduce the NB baseline locally.
+
+### Fixed (breaking for absolute NB scores)
+- **Disabled the Gutenberg branch in `00_acquire_reference.py`** until verified
+  Norwegian-language editions are sourced. The hard-coded ID list now resolves
+  to actual contents:
+  - 33012 -> Carnival by Compton Mackenzie (English)
+  - 36205 -> The Murderess by Papadiamantis (Greek)
+  - 28208 -> The Gospel Day by Charles Ebert Orr (English)
+  - 31881 -> Cours de philosophie positive by Comte (French)
+  - 28036 -> Public School Education by Müller (English)
+  Either Project Gutenberg reassigned these IDs at some point or they were
+  wrong from the v0.1 release. Either way the script now short-circuits with
+  an explanatory message; `acquire_gutenberg()` returns an empty manifest and
+  the rest of the pipeline runs against Wikipedia-only.
+- **NB baseline is now Wikipedia-only** (1,500 articles, 670k words). The
+  shipped `results/baseline_native.json` has been regenerated.
+- **Re-scored the entire model panel against the corrected baseline.** Headline
+  shifts: Borealis-27B Q4_K_M 36.4 -> 41.2, Hugin-2-Gemma4-norsk 40.7 -> 45.6,
+  qwen35-4b-norsk-lora 48.1 -> 36.4. The contamination had been systematically
+  flattering models that hit the (foreign-language-suppressed) native rates by
+  accident.
+
+### Changed (native baseline statistics)
+The corrected Wikipedia-only NB baseline. Numbers in parentheses are the
+v2.0.0 contaminated values; the contamination biased the baseline downward on
+Norwegian-specific features.
+
+  modal particles per 1k words: 2.17 (1.81)
+  connectives per 1k words:     4.34 (3.62)
+  mean sentence length:         11.15 (9.74)
+  em-dash per 10k chars:        0.19 (0.114)
+  MTTR-100:                     0.742 (0.720)
+  V2 violation rate:            0.284 (0.297)
+  compound integrity rate:      0.992 (0.993)
+
+### Migration notes
+- Anyone who computed a `baseline_native.json` with v2.0.0 should regenerate
+  with v2.1.0. The v2.0.0 file is incompatible with the v2.1.0 score
+  interpretation.
+- The v2.0.0 README leaderboard rows have been updated in this release. The
+  v2.0.0 figures should be considered withdrawn for the NB side. NN figures
+  carry over unchanged.
+- Submission outputs (`data/outputs/`, `data/outputs_nn/`) do not need to be
+  regenerated. Only the baseline and the scorecard change; outputs are
+  baseline-independent. Re-run `scripts/30_score.py --lang nb` to refresh
+  scorecards.
+
+### Defence-in-depth followups (tracked, not in v2.1.0)
+- Source verified Norwegian-language editions for the Gutenberg branch
+  (issue #10). Several classics on PG only exist as English translations;
+  finding canonical NB or NN editions requires a careful PG search and
+  byte-level content verification, not just an ID lookup.
+- Add a content-language assertion to the acquisition step that fails loudly
+  when a downloaded reference file isn't in the expected language (e.g.
+  langdetect on the first 1k bytes against expected lang). Would have caught
+  this bug at acquire time.
+
 ## [2.0.0] - 2026-05-11
 
 Accuracy and scoring methodology overhaul. **NORI v2 scores are not comparable
