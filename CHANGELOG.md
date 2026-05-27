@@ -4,6 +4,79 @@ All notable changes to this benchmark are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.1] - 2026-05-27
+
+Restore the Project Gutenberg supplement to the NB native baseline, with
+byte-verified Norwegian-language IDs and a hard content-language assertion
+in the acquisition step. v2.1.0 disabled the branch as a safe stop-gap;
+v2.1.1 is the proper fix.
+
+### Added
+- Eight byte-verified Norwegian-language PG IDs in `GUTENBERG_TEXTS`:
+  - 30027 Hamsun, Sult
+  - 43724 Hamsun, Markens grøde (Første del)
+  - 43725 Hamsun, Markens grøde (Anden del)
+  - 13041 Ibsen, Vildanden
+  - 16665 Ibsen, Catilina
+  - 15669 Ibsen, Fru Inger til Østråt
+  - 32245 Undset, Jenny
+  - 12844 Wergeland, Den engelske Lods
+- `_assert_norwegian()` in `scripts/00_acquire_reference.py`. Runs at acquire
+  time on every downloaded PG body. Counts the share of Norwegian function
+  words (`er, og, det, paa/på, ikke/ikkje, han, var, til, jeg, eg, ein, ei,
+  av, mig, ...`) vs English function words (`the, and, of, to, that, is, ...`)
+  in the first 5000 tokens. Refuses to write the JSONL unless the Norwegian
+  share is at least 4 percent and at least 4× the English share. Tuned
+  against the verified panel (verified margins ranged from 8:1 to 23:1).
+- Network-error narrowing in the URL retry loop: the `except` clause now
+  catches `(URLError, HTTPError, TimeoutError, ConnectionError)` only, so
+  a content-language assertion failure propagates up instead of being
+  silently swallowed by the retry handler.
+
+### Changed (native baseline statistics)
+The corrected NB baseline now includes 181 Gutenberg chunks (373k words)
+alongside 1,500 Wikipedia articles (670k words). Numbers in parentheses are
+the v2.1.0 Wikipedia-only values.
+
+  modal particles per 1k words: 3.27 (2.17)
+  connectives per 1k words:     4.26 (4.34)
+  mean sentence length:         10.63 (11.15)
+  std sentence length:          9.95 (10.49)
+  em-dash per 10k chars:        0.253 (0.19)
+  MTTR-100:                     0.740 (0.742)
+  V2 violation rate:            0.272 (0.284)
+  compound integrity rate:      0.992 (0.992)
+
+The big mover is modal particles: native Norwegian literary prose uses them
+at 12.4 per 1k words (vs 2.17 in Wikipedia), so the combined baseline rises
+to 3.27. Borealis 27B emits 3.63/1k, which is now near-native rather than
+1.7x overshoot.
+
+### NB leaderboard movement v2.1.0 -> v2.1.1
+- Borealis-27B Q4_K_M: 41.2 -> **43.8**
+- Borealis-27B Q8_0: 43.5 -> **46.4** (now the highest-scoring Borealis configuration)
+- Borealis-4B: 41.8 -> **43.6**
+- Borealis-12B: 36.7 -> **39.1**
+- gemma-4-e4b-it: 50.0 -> **50.8**
+- hugin-2-gemma4-norsk: 45.6 -> **47.5**
+- qwen35-4b-norsk-lora: 36.4 -> **46.7** (the Gutenberg-supplemented baseline restores this model's forenkling axis)
+- borealis-27b-q2_k: 33.3 -> **34.0**
+
+NN unchanged (NN baseline never included a Gutenberg supplement).
+
+### Migration notes
+- Anyone with a v2.1.0 baseline_native.json should regenerate with v2.1.1.
+- v2.1.1 NB scores are not directly comparable to v2.1.0 NB scores. NN
+  scores carry over unchanged across v2.1.0 and v2.1.1.
+
+### Defence-in-depth followups still tracked
+- Modern editorial NB corpus via bokhylla.no research license (would
+  complement the Wikipedia + canonical literature baseline with a
+  contemporary editorial register slice).
+- Norwegian-language editions of Bjørnson, Lie, Kielland (not on PG
+  in Norwegian; would need to source from no.wikisource.org or NB
+  archives).
+
 ## [2.1.0] - 2026-05-26
 
 Critical data-integrity fix. The five Project Gutenberg book IDs hard-coded in

@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import json
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -89,34 +90,82 @@ def acquire_wikipedia(lang: str = "nb",
 # Project Gutenberg Norwegian: direct download of plain-text editions of
 # canonical Norwegian works. Public domain.
 #
-# !!! KNOWN BUG (2026-05-26) !!!
-# The five Project Gutenberg IDs below DO NOT point to the Norwegian-language
-# editions of these works. They resolve to:
-#   33012 -> Carnival by Compton Mackenzie (English)
-#   36205 -> The Murderess by Papadiamantis (Greek)
-#   28208 -> The Gospel Day by Charles Ebert Orr (English)
-#   31881 -> Cours de philosophie positive by Comte (French)
-#   28036 -> Public School Education by Müller (English)
-# Any baseline_native.json computed with these will be ~42 % non-Norwegian and
-# the absolute NORI numbers for NB are not trustworthy (relative ranking is,
-# because every model gets the same biased baseline). Until correct Norwegian
-# editions are sourced and verified by content (not just ID), this branch is
-# DISABLED. To re-enable: replace the list below with verified IDs and remove
-# the `return` short-circuit in acquire_gutenberg().
+# IDs below were byte-verified on 2026-05-26 via a Norwegian/English
+# function-word share check (see scripts/_verify_pg_ids.py in the v2.1.1
+# release notes). The v0.1 through v2.0 release shipped five IDs that
+# resolved to unrelated English/French/Greek texts; v2.1.0 disabled this
+# branch entirely; v2.1.1 restores it with verified IDs and a
+# content-language assertion that fails loudly if a future PG-side
+# reassignment ever breaks this again.
 GUTENBERG_TEXTS: list[tuple[str, str, str, str]] = [
     # (gutenberg_id, author, title, encoding)
+    ("30027", "Knut Hamsun",      "Sult",                          "utf-8"),
+    ("43724", "Knut Hamsun",      "Markens grode, Forste del",     "utf-8"),
+    ("43725", "Knut Hamsun",      "Markens grode, Anden del",      "utf-8"),
+    ("13041", "Henrik Ibsen",     "Vildanden",                     "utf-8"),
+    ("16665", "Henrik Ibsen",     "Catilina",                      "utf-8"),
+    ("15669", "Henrik Ibsen",     "Fru Inger til Ostraat",         "utf-8"),
+    ("32245", "Sigrid Undset",    "Jenny",                         "utf-8"),
+    ("12844", "Henrik Wergeland", "Den engelske Lods",             "utf-8"),
 ]
+
+
+# Norwegian / English function-word vocabularies for the content-language
+# assertion. Bokmaal, Nynorsk, and older Dano-Norwegian forms are all included
+# under NO_FUNCWORDS so historical PG editions still pass.
+NO_FUNCWORDS = frozenset({
+    "er", "og", "det", "paa", "på", "ikke", "ikkje", "han", "var", "til",
+    "av", "en", "et", "men", "som", "har", "jeg", "eg", "de", "vi", "ham",
+    "henne", "ein", "ei", "med", "for", "noe", "noko", "den", "mig", "at",
+    "naar", "naer", "af",
+})
+EN_FUNCWORDS = frozenset({
+    "the", "and", "of", "to", "a", "in", "that", "is", "it", "was", "for",
+    "with", "he", "she", "they", "be", "this", "have", "had", "her", "his",
+    "but", "not", "as", "are", "from", "by", "on", "at",
+})
+
+
+def _assert_norwegian(text: str, gid: str, sample_words: int = 5000) -> None:
+    """Fail loudly if a downloaded reference text isn't Norwegian.
+
+    The bug v2.1.0 fixed was a silent one: PG returned non-Norwegian content
+    under the labeled IDs and the rest of the pipeline aggregated it into the
+    NB baseline as if it were native Norwegian. This assertion runs at acquire
+    time and refuses to write the JSONL if the share of Norwegian function
+    words is not at least 4x the English share AND at least 4% of total
+    tokens. Tuned against the v2.1.1 verified panel; thresholds are loose
+    enough to accept older Dano-Norwegian (Wergeland's Den engelske Lods
+    landed at NO=0.169, EN=0.015 in verification).
+    """
+    import re
+    words = re.findall(r"[A-Za-zæøåÆØÅäöÄÖéèáàíìóòúù]+", text.lower())[:sample_words]
+    if not words:
+        raise ValueError(f"PG {gid}: no words found in body")
+    no_hits = sum(1 for w in words if w in NO_FUNCWORDS)
+    en_hits = sum(1 for w in words if w in EN_FUNCWORDS)
+    no_share = no_hits / len(words)
+    en_share = en_hits / len(words)
+    if no_share < 0.04 or no_share < 4 * en_share:
+        raise ValueError(
+            f"PG {gid} failed Norwegian content check: "
+            f"NO_funcword_share={no_share:.3f}, EN_funcword_share={en_share:.3f}. "
+            f"Refusing to write reference. First 200 chars of body: "
+            f"{text[:200]!r}"
+        )
 
 
 def acquire_gutenberg() -> dict:
     """Download a handful of canonical native-Norwegian literary texts.
 
-    DISABLED 2026-05-26: see GUTENBERG_TEXTS comment for the reason. Returns
-    an empty manifest so the rest of the pipeline runs against Wikipedia-only.
+    Each downloaded body runs through `_assert_norwegian` before being
+    written to the reference JSONL. If any file fails the language check
+    (e.g. because PG reassigned an ID to a non-Norwegian work), this
+    function raises rather than silently writing foreign content. See
+    GUTENBERG_TEXTS comment for the v2.1.1 history.
     """
     if not GUTENBERG_TEXTS:
-        print("  gutenberg: skipped (no verified Norwegian PG IDs; "
-              "see acquire_gutenberg docstring)")
+        print("  gutenberg: skipped (GUTENBERG_TEXTS is empty)")
         return {
             "license": "Public domain",
             "source": "Project Gutenberg",
@@ -124,9 +173,6 @@ def acquire_gutenberg() -> dict:
             "output": None,
             "sha256": None,
             "n_works": 0,
-            "disabled_reason": "PG IDs in 33012/36205/28208/31881/28036 do not "
-                               "point to Norwegian-language editions; need "
-                               "verified replacements before re-enabling.",
         }
     out_path = REF_DIR / "gutenberg_no.jsonl"
     files: list[dict] = []
@@ -152,6 +198,9 @@ def acquire_gutenberg() -> dict:
                     if end >= 0:
                         text = text[: text.rfind("\n", 0, end)]
                     text = text.strip()
+                    # Content-language assertion (v2.1.1). Refuses to write
+                    # non-Norwegian text into the reference corpus.
+                    _assert_norwegian(text, gid)
                     f.write(json.dumps({
                         "id": f"gutenberg_{gid}",
                         "title": title,
@@ -164,7 +213,11 @@ def acquire_gutenberg() -> dict:
                     n_total += 1
                     print(f"  gutenberg {gid} {author}: {len(text):,} chars")
                     break
-                except Exception as e:
+                except (urllib.error.URLError, urllib.error.HTTPError,
+                        TimeoutError, ConnectionError) as e:
+                    # Network-only retries. Anything else (e.g. the
+                    # Norwegian-content assertion) propagates so a misbehaving
+                    # PG ID can't silently land in the reference corpus.
                     continue
             else:
                 print(f"  gutenberg {gid} {author}: failed all URL candidates")

@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/)
-[![Version](https://img.shields.io/badge/version-2.1.0-green.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.1.1-green.svg)](CHANGELOG.md)
 [![Validate submission](https://github.com/tenki-labs/nori/actions/workflows/validate-submission.yml/badge.svg)](https://github.com/tenki-labs/nori/actions/workflows/validate-submission.yml)
 
 **NOR**wegian **I**diomatic. A reproducible benchmark that measures how natively Norwegian an LLM's Norwegian output actually is.
@@ -22,9 +22,9 @@ The headline number on each is the **NORI score** (`[0, 100]`, higher is more na
 
 | Rank | Model | NORI | nori_min | nori_g | Eksplisittering | Normalisering | Forenkling | Utjevning | Interferens |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | gemma-4-e4b-it | **50.0** | 24.9 | 45.0 | 0.446 | 0.292 | 0.249 | 0.700 | 0.811 |
-| 2 | qwen25-1_5b-instruct | **36.1** | 0.4 | 16.3 | 0.511 | 0.225 | 0.004 | 0.449 | 0.618 |
-| 3 | qwen25-3b-instruct | **28.2** | 0.1 | 9.8 | 0.613 | 0.251 | 0.001 | 0.144 | 0.402 |
+| 1 | gemma-4-e4b-it | **50.8** | 35.4 | 48.6 | 0.431 | 0.394 | 0.354 | 0.586 | 0.775 |
+| 2 | qwen25-1_5b-instruct | **34.3** | 5.1 | 24.9 | 0.528 | 0.162 | 0.051 | 0.365 | 0.607 |
+| 3 | qwen25-3b-instruct | **30.2** | 0.7 | 14.9 | 0.631 | 0.342 | 0.007 | 0.113 | 0.415 |
 
 ### NORI-NN (Nynorsk)
 
@@ -34,7 +34,7 @@ The headline number on each is the **NORI score** (`[0, 100]`, higher is more na
 | 2 | qwen25-1_5b-instruct | **34.2** | 0.9 | 18.8 | 0.486 | 0.371 | 0.009 | 0.258 | 0.586 |
 | 3 | qwen25-3b-instruct | **22.2** | 0.1 | 4.3 | 0.375 | 0.004 | 0.001 | 0.104 | 0.625 |
 
-*(NORI v2.1.0 baseline. Greedy decoding, single seed, 25-prompt standard set per language. Per-axis scores are in `[0, 1]`, where 1.0 matches the native distribution within tolerance. **Not comparable to v1.x or v2.0.x scores**: the v2.0 forenkling axis switched from MTTR-1000 to MTTR-100; v2.0 V2 measurement filters out non-declaratives; v2.0 compound detector uses a dictionary lookup; and **v2.1 withdraws the Gutenberg subset from the NB baseline** because its hard-coded PG IDs resolved to non-Norwegian texts (see CHANGELOG.md). NB absolute scores moved by 2 to 11 points between v2.0 and v2.1; NN scores are unchanged.)*
+*(NORI v2.1.1 baseline. Greedy decoding, single seed, 25-prompt standard set per language. Per-axis scores are in `[0, 1]`, where 1.0 matches the native distribution within tolerance. **NB baseline history**: v2.0 shipped contaminated PG IDs (~42 % non-Norwegian); v2.1.0 withdrew the Gutenberg branch entirely; v2.1.1 restores it with eight byte-verified Norwegian-language PG IDs and a hard content-language assertion at acquire time. NB absolute scores moved across all three baselines; NN scores are unchanged throughout. See CHANGELOG.md for the full migration story.)*
 
 **Notable observations from the v2.1.0 leaderboard.**
 
@@ -124,10 +124,11 @@ Re-run `make generate && make score`. Existing model outputs are cached on disk,
 | Source | n docs | n words | License | Note |
 |---|---:|---:|---|---|
 | Norwegian Bokmaal Wikipedia (20231101.no parquet) | 1,500 | 670k | CC-BY-SA-4.0 | Length-filtered to 1500 to 6000 chars |
+| Project Gutenberg Norwegian classics (Hamsun ×3, Ibsen ×3, Undset, Wergeland) | 8 works, 181 chunks | 374k | Public domain | Byte-verified Norwegian; older literary register |
 
-Total: 1,500 chunks, roughly 670k words.
+Total: 1,681 chunks, roughly 1.04M words.
 
-The v0.1 through v2.0 releases supplemented Wikipedia with five Project Gutenberg works claimed to be Bjornson, Hamsun, Ibsen, Lie, and Kielland. The hard-coded PG IDs in fact resolved to unrelated English, French, and Greek texts, contaminating ~42 percent of the NB baseline. **v2.1.0 withdraws the Gutenberg branch** until verified Norwegian-language editions are sourced. The NN baseline (Nynorsk Wikipedia, 542k words) was never affected. See [CHANGELOG.md](CHANGELOG.md) for the full migration story.
+The v0.1 through v2.0 releases shipped five PG IDs that resolved to unrelated English, French, and Greek texts (contaminating ~42 % of the NB baseline). v2.1.0 disabled the Gutenberg branch entirely. **v2.1.1 restores it with byte-verified Norwegian-language IDs and a hard content-language assertion** at acquire time that refuses to write non-Norwegian content into the reference. The NN baseline (Nynorsk Wikipedia, 542k words) was never affected by any of this. See [CHANGELOG.md](CHANGELOG.md) for the full migration story.
 
 ## Standard prompt set
 

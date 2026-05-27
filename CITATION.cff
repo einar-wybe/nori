@@ -16,10 +16,12 @@ abstract: >-
   and Mauranen and Kujamaki (2004) as concrete measurements: explicitation,
   normalization, simplification, levelling out, and source-language interference.
   Each axis is normalized to [0, 1] against a reference distribution computed
-  on 1,500 Norwegian Wikipedia articles. (Earlier releases supplemented this
-  with five Project Gutenberg literary works; that branch was withdrawn in
-  v2.1.0 because the hard-coded PG IDs resolved to non-Norwegian texts.)
-  The composite NORI score is the mean of the five axes.
+  on 1,500 Norwegian Wikipedia articles plus eight verified Norwegian-language
+  works from Project Gutenberg (Hamsun ×3, Ibsen ×3, Undset, Wergeland).
+  v2.1.1 restored the Gutenberg branch with byte-verified IDs after v2.1.0
+  withdrew the original five IDs (which had resolved to unrelated English,
+  French, and Greek texts). The composite NORI score is the mean of the
+  five axes.
 keywords:
   - norwegian
   - bokmaal
@@ -29,8 +31,8 @@ keywords:
   - low-resource-nlp
   - tenki
 license: MIT
-version: "2.1.0"
-date-released: 2026-05-26
+version: "2.1.1"
+date-released: 2026-05-27
 preferred-citation:
   type: software
   authors:
@@ -39,4 +41,4 @@ preferred-citation:
   title: "NORI: A Translation-Universals Benchmark for Norwegian LLMs"
   year: 2026
   url: "https://github.com/tenki-labs/nori"
-  version: "2.1.0"
+  version: "2.1.1"
