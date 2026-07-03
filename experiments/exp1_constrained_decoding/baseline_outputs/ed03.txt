@@ -1,0 +1,11 @@
+Til debatt: Hvorfor norske kommuner bør tenke seg om før de kjøper ferdige KI-løsninger
+
+Kunstig intelligens (KI) er i ferd med å endre samfunnet vårt, og kommunene er ingen unntak. Men i jakten på effektivisering og moderne tjenester risikerer vi å ta i bruk KI-løsninger uten å forstå hva vi egentlig kjøper. Dette er en risiko vi bør være svært forsiktige med.
+
+For det første: KI-systemer er ikke nøytrale. De er bygget av mennesker og inneholder ofte skjulte fordommer fra treningsdataene de er laget med. Hvis vi ikke forstår hvordan disse systemene tenker, kan vi uforvarende forsterke urettferdig behandling av innbyggere – spesielt de som allerede er marginaliserte.
+
+For det andre: Mange KI-løsninger er «black boxes». Selv utviklerne forstår ikke alltid hvorfor systemet tar en bestemt avgjørelse. Når kommunen skal ta avgjørelser som påvirker folks liv – som i barnevern eller tildeling av tjenester – må vi kunne forklare og begrunne valgene. Uten innsikt i hvordan KI-en tenker, blir det umulig å sikre ansvarlighet og rettssikkerhet.
+
+I tillegg er det et spørsmål om suverenitet. Ved å kjøpe ferdige løsninger fra store teknologiselskaper, binder vi oss til kommersielle interesser som ikke nødvendigvis samsvarer med offentlige verdier. Vi risikerer å bli avhengige av proprietære systemer som begrenser vår evne til å tilpasse, kontrollere og beskytte dataene våre.
+
+Derfor bør norske kommuner ikke haste med å kjøpe KI-løsninger før vi har utviklet en dypere forståelse av hvordan de fungerer, hvilke etiske konsekvenser de har, og hvordan vi kan sikre at de tjener fellesskapets interesser. Vi må satse på åpen kildekode, samarbeid med forskning og utvikling av egne, transparente systemer. Bare da kan vi sikre at KI styrker demokratiet vårt, i stedet for å undergrave det.

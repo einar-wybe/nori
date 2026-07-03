@@ -1,0 +1,12 @@
+{
+  "nb": {
+    "file": "D:\\Einar\\Programmering2026\\tenki-ting\\forskning\\zero-knowledge-llm\\nori\\data\\reference\\modern_nb.jsonl",
+    "n": 1500,
+    "source": "NbAiLab/NCC modern (newspaper/web, >=2010)"
+  },
+  "nn": {
+    "file": "D:\\Einar\\Programmering2026\\tenki-ting\\forskning\\zero-knowledge-llm\\nori\\data\\reference\\modern_nn.jsonl",
+    "n": 900,
+    "source": "NbAiLab/NCC modern (newspaper/web, >=2010)"
+  }
+}

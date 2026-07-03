@@ -1,0 +1,12 @@
+{
+  "purpose": "held-out native NB reference for NORI-in-the-loop training",
+  "disjoint_from": "nori/data/reference (first 1500 wiki + 8 training PG works)",
+  "wikipedia_articles": 1200,
+  "gutenberg_works": 4,
+  "gutenberg_ids": [
+    "15291",
+    "14686",
+    "15748",
+    "11293"
+  ]
+}

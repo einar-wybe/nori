@@ -47,25 +47,30 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--lang", choices=("nb", "nn"), default="nb",
                     help="Language pack: 'nb' Bokmaal (default), 'nn' Nynorsk.")
+    ap.add_argument("--modern", action="store_true",
+                    help="Use the MODERN native reference (NCC public-sector/web "
+                         ">=2015 + modern Wikipedia) instead of archaic Gutenberg "
+                         "literature. Writes baseline_native_modern[_nn].json.")
     args = ap.parse_args()
 
     seed_all(42)
-    print(f"Computing native-Norwegian baseline (lang={args.lang})\n")
+    tag = "MODERN " if args.modern else ""
+    print(f"Computing {tag}native-Norwegian baseline (lang={args.lang})\n")
 
     if args.lang == "nb":
         wiki_path = REF_DIR / "wikipedia_no.jsonl"
-        gut_path = REF_DIR / "gutenberg_no.jsonl"
+        gut_path = REF_DIR / ("modern_nb.jsonl" if args.modern else "gutenberg_no.jsonl")
         wiki_label = "wikipedia_no"
-        gut_label = "gutenberg_no"
-        out_filename = "baseline_native.json"
-        experiment_id = "baseline_native"
+        gut_label = "modern_nb" if args.modern else "gutenberg_no"
+        out_filename = "baseline_native_modern.json" if args.modern else "baseline_native.json"
+        experiment_id = "baseline_native_modern" if args.modern else "baseline_native"
     else:
         wiki_path = REF_DIR / "wikipedia_nn.jsonl"
-        gut_path = REF_DIR / "gutenberg_nn.jsonl"  # may not exist; that's OK
+        gut_path = REF_DIR / ("modern_nn.jsonl" if args.modern else "gutenberg_nn.jsonl")
         wiki_label = "wikipedia_nn"
-        gut_label = "gutenberg_nn"
-        out_filename = "baseline_native_nn.json"
-        experiment_id = "baseline_native_nn"
+        gut_label = "modern_nn" if args.modern else "gutenberg_nn"
+        out_filename = "baseline_native_modern_nn.json" if args.modern else "baseline_native_nn.json"
+        experiment_id = "baseline_native_modern_nn" if args.modern else "baseline_native_nn"
 
     wiki_docs = load_documents(wiki_path) if wiki_path.exists() else []
     gut_docs = load_documents(gut_path) if gut_path.exists() else []

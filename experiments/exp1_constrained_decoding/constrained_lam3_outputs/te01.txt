@@ -1,0 +1,5 @@
+En stor språkmodell er en system, som gir mennesker muligheten for å skrive, lese og kommunisere på et sikkert og effektivt måte. Den genererer tekst ved å bruke en kombinasjon av elementer som bokstaver, tegn, ord, språkregler, grammatikk, syntax, semantikk og innhold. 
+
+Dette systemet er basert på en grunnleggende modell, som er en grammatikk, som gir mennesker muligheten for å skrive og lese ord og tekster. Denne modellen er dermed en del av en stor språkmodell, som også inkluderer innhold, semantikk og syntaks.
+
+Denne modellen genererer tekst ved å bruke en kombinasjon av elementer som bokstaver, tegn, ord, språkregler, grammatikk, syntax, semantikk og innhold. Dette gjør at mennesker kan skrive og lese tekst på et sikkert og effektivt måte, og at tekstene kan kommunisere med andre mennesker på et sikkert og effektivt måte.

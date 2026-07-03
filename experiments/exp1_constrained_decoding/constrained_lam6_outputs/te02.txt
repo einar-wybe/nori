@@ -1,0 +1,17 @@
+En bankoverføring mellom to norske banker faktisk fungerer i praksis på følgende måte:
+
+1. **BankID**: Banken bruker BankID, en digital identitetsverifikasjonssystem, for å bevege seg i bankens system. Banken oppretter en BankID-identitet for hver banker, som er basert på personens e-postadresse, telefonnummer og andre personlige informasjoner.
+
+2. **Oppgjør**: Banken oppretter en oppgjør for hver banker. Dette er en digital identitetsverifikasjonssystem, som beveger seg i bankens system. Banken oppretter en oppgjør-identitet for hver banker, som er basert på personens e-postadresse, telefonnummer og andre personlige informasjoner.
+
+3. **Settlement**: Banken tar en merkelag for hver banker. Dette er en digital transaksjonsystem, som beveger seg i bankens system. Banken tar en merkelag for hver banker, som er basert på personens e-postadresse, telefonnummer og andre personlige informasjoner.
+
+4. **Kryptering**: Banken brukes kryptering for å sikre transaksjonsdataene. Dette er en teknologi som gjør at dataene er skjult og ikke kan ses av andre personer.
+
+5. **Kontonummer**: Banken brukes kontonummer for å identifisere de samme banker. Dette er en unik identifikasjon for hver banker, som er basert på personens e-postadresse, telefonnummer og andre personlige informasjoner.
+
+6. **Kontonummer**: Banken brukes kontonummer for å identifisere de samme banker. Dette er en unik identifikasjon for hver banker, som er basert på personens e-postadresse, telefonnummer og andre personlige informasjoner.
+
+7. **Kontonummer**: Banken brukes kontonummer for å identifisere de samme banker. Dette er en unik identifikasjon for hver banker, som er basert på personens e-postadresse, telefonnummer og andre personlige informasjoner.
+
+8. **Kontonummer**: Banken brukes kontonummer for å identifisere de samme

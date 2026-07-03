@@ -35,7 +35,10 @@ def load_baseline(lang: str, source_key: str = "_combined") -> CorpusMetrics:
     distribution. NORI v2 issue #5: per-register scoring uses keys like
     'wikipedia_no' or 'gutenberg_no' instead.
     """
-    fname = "baseline_native.json" if lang == "nb" else "baseline_native_nn.json"
+    if globals().get("_MODERN"):
+        fname = "baseline_native_modern.json" if lang == "nb" else "baseline_native_modern_nn.json"
+    else:
+        fname = "baseline_native.json" if lang == "nb" else "baseline_native_nn.json"
     with open(RESULTS / fname, encoding="utf-8") as f:
         rec = json.load(f)
     base = rec["results"][source_key]
@@ -138,7 +141,13 @@ def main():
                          "baseline keys (e.g. wikipedia_no, gutenberg_no). "
                          "When set, each generation is scored against the "
                          "matching register. NORI v2 issue #5.")
+    ap.add_argument("--modern", action="store_true",
+                    help="Score against the MODERN native baseline "
+                         "(baseline_native_modern[_nn].json) instead of the "
+                         "archaic-literature baseline.")
     args = ap.parse_args()
+    if args.modern:
+        globals()["_MODERN"] = True
 
     seeds = [int(s) for s in args.seeds.split(",")] if args.seeds else None
     baseline_mapping = None

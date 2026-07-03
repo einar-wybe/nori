@@ -1,0 +1,9 @@
+I det siste har kunstig intelligens (KI) tatt store steg, og det er tydelig at den har potensial til å forandre mange deler av samfunnet vårt. Offentlig sektor, som har ansvar for å levere tjenester og informasjon til innbyggerne, ser nå på hvordan KI kan hjelpe til med å gjøre jobben mer effektiv. Men før vi kaster oss ut i å ta i bruk KI-systemer, må vi være ekstra påpasselige med hvor godt disse systemene håndterer det norske språket.
+
+For det første er det avgjørende at KI-systemer som brukes i offentlig sammenheng forstår og snakker godt norsk. Dette er ikke bare et spørsmål om å følge rettskrivningsreglene, men også om å forstå de nyansene som ligger i språket vårt. Norsk er et levende språk med mange uttrykk og vendinger som ikke alltid lar seg oversette direkte til maskinell logikk. Et KI-system som ikke mestrer dette, risikerer å gi feilaktige eller misvisende svar til folk som henvender seg til offentlige etater.
+
+I tillegg har norsk to offisielle skriftspråk – bokmål og nynorsk – og offentlige tjenester må kunne betjene alle brukere på deres foretrukne språk. Et KI-system som bare fungerer på bokmål, vil for eksempel kunne utelukke eller gjøre det vanskeligere for dem som skriver på nynorsk. Det er ikke bare et språkpolitisk problem, men et spørsmål om lik tilgang til offentlige tjenester.
+
+Til slutt må vi huske på at KI-systemer lærer av data. Hvis treningsmaterialet ikke er godt nok, eller inneholder skjevheter, kan systemet forsterke feil eller fordommer. Derfor må offentlig sektor sørge for at KI-løsningene er grundig testet og kvalitetssikret for språkbruk før de settes i drift.
+
+Kort sagt: Selv om KI kan gjøre offentlig sektor mer effektiv, må vi ikke skynde oss. Språklig kvalitetssikring er helt nødvendig for at innbyggerne skal kunne stole på og ha nytte av disse systemene.

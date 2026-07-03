@@ -1,0 +1,51 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "native_rate": 4.256,
+  "conditions": {
+    "baseline": {
+      "connectives_per_1k_words": 2.031,
+      "n_documents": 25,
+      "score": {
+        "explicitation": 0.49481021023805327,
+        "normalization": 0.24983455871512417,
+        "simplification": 0.0129,
+        "levelling_out": 0.2624889388770467,
+        "interference": 0.745,
+        "nori_score": 35.3,
+        "composite": 0.353,
+        "nori_min": 1.29,
+        "nori_g": 19.9
+      }
+    },
+    "constrained_lam3": {
+      "connectives_per_1k_words": 2.069,
+      "n_documents": 25,
+      "score": {
+        "explicitation": 0.5019195574027171,
+        "normalization": 0.24693409513044806,
+        "simplification": 0.0136,
+        "levelling_out": 0.26592848039565853,
+        "interference": 0.745,
+        "nori_score": 35.47,
+        "composite": 0.3547,
+        "nori_min": 1.36,
+        "nori_g": 20.17
+      }
+    },
+    "constrained_lam6": {
+      "connectives_per_1k_words": 2.069,
+      "n_documents": 25,
+      "score": {
+        "explicitation": 0.5019195574027171,
+        "normalization": 0.24693409513044806,
+        "simplification": 0.0136,
+        "levelling_out": 0.26592848039565853,
+        "interference": 0.745,
+        "nori_score": 35.47,
+        "composite": 0.3547,
+        "nori_min": 1.36,
+        "nori_g": 20.17
+      }
+    }
+  }
+}

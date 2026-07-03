@@ -1,14 +1,79 @@
 {
-  "wikipedia_nn": {
+  "wikipedia_no": {
     "license": "CC-BY-SA-4.0",
-    "source": "wikimedia/wikipedia 20231101.nn",
+    "source": "wikimedia/wikipedia 20231101.no",
     "config": {
       "min_chars": 1500,
       "max_chars": 6000,
       "n_target": 1500,
       "n_actual": 1500
     },
-    "file": "data\\reference\\wikipedia_nn.jsonl",
-    "sha256": "8ebd27748533594f9208f3d917267aa87b0fed03786f6d9487785776bdaa4eb2"
+    "file": "data\\reference\\wikipedia_no.jsonl",
+    "sha256": "b11731c06e3a7d63d629411ebc78229629c2da55be0fda4e3494c35e8a3cdb88"
+  },
+  "gutenberg_no": {
+    "license": "Public domain",
+    "source": "Project Gutenberg",
+    "files": [
+      {
+        "gid": "30027",
+        "author": "Knut Hamsun",
+        "title": "Sult",
+        "url": "https://www.gutenberg.org/files/30027/30027-0.txt",
+        "chars": 336453
+      },
+      {
+        "gid": "43724",
+        "author": "Knut Hamsun",
+        "title": "Markens grode, Forste del",
+        "url": "https://www.gutenberg.org/files/43724/43724-0.txt",
+        "chars": 358606
+      },
+      {
+        "gid": "43725",
+        "author": "Knut Hamsun",
+        "title": "Markens grode, Anden del",
+        "url": "https://www.gutenberg.org/files/43725/43725-0.txt",
+        "chars": 301308
+      },
+      {
+        "gid": "13041",
+        "author": "Henrik Ibsen",
+        "title": "Vildanden",
+        "url": "https://www.gutenberg.org/files/13041/13041-0.txt",
+        "chars": 179078
+      },
+      {
+        "gid": "16665",
+        "author": "Henrik Ibsen",
+        "title": "Catilina",
+        "url": "https://www.gutenberg.org/cache/epub/16665/pg16665.txt",
+        "chars": 117293
+      },
+      {
+        "gid": "15669",
+        "author": "Henrik Ibsen",
+        "title": "Fru Inger til Ostraat",
+        "url": "https://www.gutenberg.org/cache/epub/15669/pg15669.txt",
+        "chars": 164066
+      },
+      {
+        "gid": "32245",
+        "author": "Sigrid Undset",
+        "title": "Jenny",
+        "url": "https://www.gutenberg.org/cache/epub/32245/pg32245.txt",
+        "chars": 560532
+      },
+      {
+        "gid": "12844",
+        "author": "Henrik Wergeland",
+        "title": "Den engelske Lods",
+        "url": "https://www.gutenberg.org/files/12844/12844-0.txt",
+        "chars": 125160
+      }
+    ],
+    "output": "data\\reference\\gutenberg_no.jsonl",
+    "sha256": "1d0018482188727e4d6d2b17e3d1d85ebeaa7d0eec832e8f218381e96b9cffc9",
+    "n_works": 8
   }
 }
