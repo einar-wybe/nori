@@ -109,7 +109,8 @@ LOANWORDS: dict[str, str] = {
 # The keys "budget" and "focus" are English spellings; Norwegian has
 # budsjett and fokus. Matching is on the English spelling only.
 
-_INFL = r"(?:s|en|et|er|ene|a|ing|ingen|ed)?"
+# -n, -r, -ne cover stems that end in -e: deadline -> deadlinen, deadliner, deadlinene.
+_INFL = r"(?:s|en|et|er|ene|a|ing|ingen|ed|n|r|ne)?"
 LOAN_RE = re.compile(
     r"(?<![\wæøåÆØÅ-])(" + "|".join(sorted((re.escape(k) for k in LOANWORDS),
                                             key=len, reverse=True)) + r")" + _INFL +
