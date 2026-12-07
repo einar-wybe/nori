@@ -96,7 +96,7 @@ LOANWORDS: dict[str, str] = {
     "podcast": "podkast",
     "influencer": "påvirker",
     "lifestyle": "livsstil",
-    "skill": "ferdighet",
+    # "skill" is left out: with Norwegian endings it collides with "skiller", "skillet" (to separate). "skills" covers the loan.
     "toolkit": "verktøykasse",
     "outcome": "resultat, utfall",
     "output": "resultat, utdata",

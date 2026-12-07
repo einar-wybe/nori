@@ -111,7 +111,7 @@ This is a diagnostic. It is not part of the NORI score.
 | NORI-X (nn) | 48.9 | 50.0 |
 
 On the same model, NORI-A is 87.3 (nb) and 86.7 (nn). Anglicism density is
-0.90 per 1,000 words, against 0.80 in native prose.
+0.75 per 1,000 words, against 0.73 in native prose.
 
 For this model on NB, the rise against the contemporary baseline comes mostly
 from levelling (utjevning, 0.38 → 0.79) and partly from explicitation

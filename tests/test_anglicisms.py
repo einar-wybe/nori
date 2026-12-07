@@ -35,3 +35,8 @@ def test_score_is_one_at_or_below_native_and_halves_at_tolerance():
     model = merge([count("Deadlinen er fredag. " * 10), count("ord " * 970)])
     # 30 + 970 = 1,000 words with 10 loanwords = 10 per 1k above native 0 -> 1 / (1 + 10)
     assert abs(score(model, native) - 1 / 11) < 1e-9
+
+
+def test_norwegian_homograph_skiller_is_not_a_loan():
+    assert count("Det som skiller dem, er prisen.").loan == 0
+    assert count("Han mangler skillsene som trengs.").loan == 1
